@@ -1,0 +1,504 @@
+/**
+ * GB Galaxy Bakery — script.js
+ * Renders the whole site from window.GB_DATA (data.js) and handles
+ * interactions: nav, tabs, order form → WhatsApp, gallery lightbox,
+ * FAQ accordion, scroll reveal animations.
+ */
+(function () {
+  "use strict";
+
+  const D = window.GB_DATA || {};
+  const B = D.business || {};
+  const SEO = B.seo || {};
+  const JSONLD = B.jsonLd || {};
+
+  /* ---------- Helpers ---------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const html = (el, str) => (el.innerHTML = str);
+  const text = (el, str) => (el.textContent = str);
+  const show = (el) => el.classList.remove("hidden");
+  const hide = (el) => el.classList.add("hidden");
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function fmtPhone(raw) {
+    // Display-friendly formatting for +91 93156 57771 style input
+    return raw;
+  }
+
+  /* ---------- JSON-LD schema ---------- */
+  function injectJsonLd() {
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": JSONLD.type || "Bakery",
+      name: JSONLD.name || B.name,
+      image: JSONLD.image || "/images/og-bakery.svg", // TODO: real image
+      telephone: JSONLD.telephone || B.phone,
+      address: JSONLD.address || {
+        "@type": "PostalAddress",
+        streetAddress: B.address?.street || "",
+        addressLocality: B.address?.city || "",
+        addressRegion: B.address?.state || "",
+        postalCode: B.address?.pincode || "",
+        addressCountry: "IN"
+      },
+      openingHours: JSONLD.openingHours || "Mo,Tu,We,Th,Fr,Sa,Su 09:00-22:00", // TODO: confirm
+      aggregateRating:
+        JSONLD.aggregateRating || {
+          "@type": "AggregateRating",
+          ratingValue: B.ratings?.google?.stars || "4.1",
+          reviewCount: B.ratings?.google?.reviews || "1000+" // TODO: confirm
+        },
+      sameAs: JSONLD.sameAs || [B.social?.instagram, B.social?.facebook]
+    };
+    const el = $("#json-ld");
+    if (el) el.textContent = JSON.stringify(ld, null, 2);
+  }
+
+  /* ---------- Meta title fallback ---------- */
+  function setPageMeta() {
+    if (SEO.title && document.title !== SEO.title) {
+      document.title = SEO.title;
+    }
+  }
+
+  /* ---------- 1. Hero ---------- */
+  function renderHero() {
+    const tagline = $("#hero-tagline");
+    const sub = $(".hero-sub");
+    if (tagline) text(tagline, B.taglinePrimary || "");
+    if (sub) text(sub, B.taglineSecondary || "");
+  }
+
+  /* ---------- 2. Stats ---------- */
+  function renderStats() {
+    const list = $("#stats-list");
+    if (!list || !D.stats) return;
+    html(
+      list,
+      D.stats.map(
+        (s) => `
+        <li class="reveal">
+          <span class="stat-value">${esc(s.value)}</span>
+          <span class="stat-label">${esc(s.label)}${
+            s.note ? `<br><span style="font-weight:400;font-size:0.7rem;opacity:0.85">${esc(s.note)}</span>` : ""
+          }</span>
+        </li>
+      `
+      ).join("")
+    );
+  }
+
+  /* ---------- 3. About ---------- */
+  function renderAbout() {
+    const lead = $(".about-lead");
+    const mission = $(".about-mission");
+    const list = $("#about-list");
+    const facilityList = $("#facility-list");
+    if (lead && B.about?.intro) text(lead, B.about.intro);
+    if (mission && B.about?.mission) text(mission, B.about.mission);
+    if (list && B.about?.details)
+      html(
+        list,
+        B.about.details.map((d) => `<li>${esc(d)}</li>`).join("")
+      );
+    if (facilityList && B.facilities)
+      html(
+        facilityList,
+        B.facilities.map((f) => `<li>${esc(f)}</li>`).join("")
+      );
+  }
+
+  /* ---------- 4. Menu tabs ---------- */
+  function renderMenu() {
+    const tabsEl = $("#menu-tabs");
+    const panelsEl = $("#menu-panels");
+    const intro = $("#menu-intro");
+    if (!tabsEl || !panelsEl || !D.menuTabs) return;
+
+    if (intro && D.menuTabs[0]?.description) text(intro, D.menuTabs[0].description);
+
+    let tabButtonsHtml = "";
+    let panelsHtml = "";
+    D.menuTabs.forEach((tab, i) => {
+      const isActive = i === 0;
+      const id = `menu-tab-${tab.id}`;
+      const panelId = `menu-panel-${tab.id}`;
+      tabButtonsHtml += `
+        <button class="tab-btn ${isActive ? "active" : ""}" role="tab" id="${id}" aria-selected="${isActive}" aria-controls="${panelId}" tabindex="${isActive ? 0 : -1}" data-target="${panelId}">
+          ${esc(tab.title)}
+        </button>
+      `;
+      panelsHtml += `
+        <section class="tab-panel ${isActive ? "active" : ""}" role="tabpanel" id="${panelId}" aria-labelledby="${id}" tabindex="0">
+          <h3>${esc(tab.title)}</h3>
+          <p class="tab-desc">${esc(tab.description)}</p>
+          <div class="menu-items">
+            ${tab.items
+              .map(
+                (it) => `
+              <article class="menu-item reveal">
+                <span class="item-name">${esc(it.name)}</span>
+                ${it.price ? `<span class="item-price">${esc(it.price)}</span>` : ""}
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+          ${tab.note ? `<p class="menu-note">${esc(tab.note)}</p>` : ""}
+        </section>
+      `;
+    });
+    html(tabsEl, tabButtonsHtml);
+    html(panelsEl, panelsHtml);
+
+    $$(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+        $$(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+          b.setAttribute("tabindex", "-1");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        btn.setAttribute("tabindex", "0");
+        $$(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === target);
+        });
+      });
+    });
+  }
+
+  /* ---------- 5. Services ---------- */
+  function renderServices() {
+    const grid = $("#services-grid");
+    if (!grid || !D.services) return;
+    html(
+      grid,
+      D.services.map(
+        (s) => `
+        <article class="service-card reveal">
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+        </article>
+      `
+      ).join("")
+    );
+  }
+
+  /* ---------- 6. Occasions ---------- */
+  function renderOccasions() {
+    const grid = $("#occasion-grid");
+    if (!grid || !D.occasions) return;
+    html(
+      grid,
+      D.occasions.map(
+        (o) => `
+        <article class="occasion-card reveal">
+          <h3>${esc(o.title)}</h3>
+          <p>${esc(o.message)} a custom cake</p>
+          <a href="#order" class="btn btn-outline">Order ${esc(o.title)} Cake</a>
+        </article>
+      `
+      ).join("")
+    );
+  }
+
+  /* ---------- 7. Order form ---------- */
+  function renderOrderForm() {
+    const grid = $("#form-grid");
+    const sub = $(".order-sub");
+    const form = $("#order-form");
+    const confirm = $("#order-confirm");
+    if (!grid || !D.orderForm) return;
+
+    if (sub && D.orderForm.subtitle) text(sub, D.orderForm.subtitle);
+
+    const waNumber = D.orderForm.whatsappNumber || B.phoneWhatsApp;
+
+    html(
+      grid,
+      D.orderForm.fields.map((f) => {
+        if (f.type === "radio") {
+          const radios = f.options
+            .map(
+              (opt) => `
+            <label class="radio-inline" style="display:inline-flex;align-items:center;gap:0.5rem;margin-right:1rem">
+              <input type="radio" name="${esc(f.name)}" value="${esc(opt)}" ${f.required ? "required" : ""}>
+              ${esc(opt)}
+            </label>
+          `
+            )
+            .join("");
+          return `<div class="form-group"><label>${esc(f.label)} ${f.required ? '<span style="color:#c9a227">*</span>' : ""}</label><div class="radio-group">${radios}</div></div>`;
+        }
+        const inputHtml =
+          f.type === "textarea"
+            ? `<textarea name="${esc(f.name)}" ${f.required ? "required" : ""}></textarea>`
+            : f.type === "select"
+              ? `<select name="${esc(f.name)}" ${f.required ? "required" : ""}>
+                   <option value="">Select ${esc(f.label)}</option>
+                   ${f.options.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
+                 </select>`
+              : `<input type="${esc(f.type)}" name="${esc(f.name)}" ${f.required ? "required" : ""} placeholder="${esc(f.label)}">`;
+        return `<div class="form-group"><label>${esc(f.label)} ${f.required ? '<span style="color:#c9a227">*</span>' : ""}</label>${inputHtml}</div>`;
+      }).join("")
+    );
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const values = Object.fromEntries(formData.entries());
+
+      const lines = [
+        `*New Cake Order — GB Galaxy Bakery*`,
+        `*Name:* ${values.customerName || ""}`,
+        `*Phone:* ${values.customerPhone || ""}`,
+        `*Cake type:* ${values.cakeType || ""}`,
+        `*Flavor:* ${values.flavor || ""}`,
+        `*Weight:* ${values.weight || ""}`,
+        `*Eggless:* ${values.eggless || ""}`,
+        `*Delivery date:* ${values.deliveryDate || ""}`,
+        `*Message on cake:* ${values.message || "—"}`,
+        `*Delivery address:* ${values.deliveryAddress || "—"}`,
+        "",
+        "Please confirm availability and price. Thank you!"
+      ];
+      const message = lines.join("%0A");
+      const waUrl = `https://wa.me/${waNumber}?text=${message}`;
+      // Open WhatsApp in same tab for mobile-friendliness; _blank fallback handled by browser
+      location.href = waUrl;
+
+      if (confirm) {
+        text(confirm, D.orderForm.confirmMessage || "Thank you! Opening WhatsApp…");
+        confirm.classList.add("show");
+        setTimeout(() => confirm.classList.remove("show"), 5000);
+      }
+    });
+  }
+
+  /* ---------- 8. Gallery + lightbox ---------- */
+  function renderGallery() {
+    const grid = $("#gallery-grid");
+    if (!grid || !D.gallery) return;
+    html(
+      grid,
+      D.gallery.map(
+        (g) => `
+        <article class="gallery-item reveal" data-title="${esc(g.title)}" data-img="images/${g.id}.svg" data-alt="${esc(g.alt || g.title)}" role="button" tabindex="0" aria-label="${esc(g.alt || g.title)}">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23e8dcc7' width='400' height='300'/%3E%3Ctext x='50%' y='50%' font-family='Poppins' font-size='18' fill='%23b39a7b' text-anchor='middle' dy='.3em'%3E${esc(g.title)}%3C/text%3E%3C/svg%3E" alt="${esc(g.alt || g.title)}" width="400" height="300" loading="lazy" />
+        </article>
+      `
+      ).join("")
+    );
+
+    const lightbox = $("#lightbox");
+    const backdrop = $("#lightbox-backdrop");
+    const closeBtn = $("#lightbox-close");
+    const prevBtn = $("#lightbox-prev");
+    const nextBtn = $("#lightbox-next");
+    const lightboxImg = $("#lightbox-img");
+    const lightboxCaption = $("#lightbox-caption");
+    const items = $$(".gallery-item");
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = Math.max(0, Math.min(index, items.length - 1));
+      const item = items[currentIndex];
+      const imgSrc = item.dataset.img;
+      const alt = item.dataset.alt;
+      const title = item.dataset.title;
+      lightboxImg.src = imgSrc; // TODO: replace SVG placeholders with real images
+      lightboxImg.alt = alt;
+      lightboxCaption.textContent = title;
+      lightbox.classList.add("open");
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    items.forEach((item, i) => {
+      const activate = () => openLightbox(i);
+      item.addEventListener("click", activate);
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+    backdrop.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", () => openLightbox(currentIndex - 1));
+    nextBtn.addEventListener("click", () => openLightbox(currentIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(currentIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
+    });
+  }
+
+  /* ---------- 9. Reviews ---------- */
+  function renderReviews() {
+    const grid = $("#reviews-grid");
+    if (!grid || !D.reviews) return;
+    html(
+      grid,
+      D.reviews.map(
+        (r) => `
+        <article class="review-card reveal">
+          <div class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+          <p>${esc(r.text)}</p>
+          <div class="review-meta"><span>${esc(r.name)}</span><span>${esc(r.date || "")}</span></div>
+        </article>
+      `
+      ).join("")
+    );
+  }
+
+  /* ---------- 10. FAQ ---------- */
+  function renderFaq() {
+    const accordion = $("#accordion");
+    if (!accordion || !D.faqs) return;
+    html(
+      accordion,
+      D.faqs.map(
+        (f, i) => `
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-${i}">
+            ${esc(f.q)} <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer" id="faq-answer-${i}">${esc(f.a)}</div>
+        </div>
+      `
+      ).join("")
+    );
+
+    $$(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") === "true";
+        const answer = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.parentElement.classList.toggle("open", !open);
+      });
+    });
+  }
+
+  /* ---------- 11. Contact ---------- */
+  function renderContact() {
+    const address = $(".contact-address");
+    const hours = $("#contact-hours");
+    if (address && B.address?.full) text(address, B.address.full);
+    if (hours) text(hours, B.hours || ""); // TODO: confirm hours
+  }
+
+  /* ---------- 12. Footer ---------- */
+  function renderFooter() {
+    const addr = $("#footer-address");
+    const copy = $("#footer-copyright");
+    if (addr && B.address?.full) text(addr, B.address.full);
+    if (copy && B.name && D.footer?.established) {
+      text(copy, `© ${new Date().getFullYear()} ${esc(B.name)}. ${esc(D.footer.established)}. ${esc(D.footer.tagline)}`);
+    }
+  }
+
+  /* ---------- Sticky header shadow on scroll ---------- */
+  function initHeader() {
+    const header = $("#site-header");
+    const toggle = $(".nav-toggle");
+    const nav = $(".main-nav");
+    if (!header || !toggle || !nav) return;
+
+    window.addEventListener("scroll", () => {
+      header.style.boxShadow = window.scrollY > 10 ? "0 4px 16px rgba(0,0,0,0.08)" : "";
+    });
+
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      nav.classList.toggle("open");
+    });
+
+    // Close mobile nav when a link is clicked
+    $$(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        nav.classList.remove("open");
+      });
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  function initReveal() {
+    if (!("IntersectionObserver" in window)) {
+      $$(".reveal").forEach((el) => el.classList.add("revealed"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+    );
+    $$(".reveal").forEach((el) => io.observe(el));
+  }
+
+  /* ---------- WhatsApp link normalization ---------- */
+  function initWaLinks() {
+    $$("a[data-wa]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (href && href.startsWith("https://wa.me/")) {
+        a.setAttribute("href", href);
+      }
+    });
+  }
+
+  /* ---------- Init ---------- */
+  function init() {
+    setPageMeta();
+    injectJsonLd();
+    renderHero();
+    renderStats();
+    renderAbout();
+    renderMenu();
+    renderServices();
+    renderOccasions();
+    renderOrderForm();
+    renderGallery();
+    renderReviews();
+    renderFaq();
+    renderContact();
+    renderFooter();
+    initHeader();
+    initReveal();
+    initWaLinks();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
