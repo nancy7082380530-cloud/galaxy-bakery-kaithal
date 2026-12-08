@@ -99,22 +99,124 @@
 
   /* ---------- 3. About ---------- */
   function renderAbout() {
-    const lead = $(".about-lead");
+    const label = $(".about-label");
     const mission = $(".about-mission");
-    const list = $("#about-list");
+    const storyEl = $("#about-story");
+    const statsList = $("#about-stats-list");
+    const whyGrid = $("#why-grid");
     const facilityList = $("#facility-list");
-    if (lead && B.about?.intro) text(lead, B.about.intro);
+    const quoteText = $("#owner-quote-text");
+    const quoteSig = $("#owner-signature");
+
+    if (label && B.about?.label) text(label, B.about.label);
     if (mission && B.about?.mission) text(mission, B.about.mission);
-    if (list && B.about?.details)
+
+    // Story paragraphs
+    if (storyEl && B.about?.story) {
       html(
-        list,
-        B.about.details.map((d) => `<li>${esc(d)}</li>`).join("")
+        storyEl,
+        B.about.story.map((p) => `<p class="reveal">${esc(p)}</p>`).join("")
       );
-    if (facilityList && B.facilities)
+    }
+
+    // Stats with count-up animation
+    if (statsList && B.about?.stats) {
+      html(
+        statsList,
+        B.about.stats.map(
+          (s) => `
+          <li class="reveal">
+            <span class="stat-count" data-target="${esc(s.value)}">0</span>
+            <span class="stat-label">${esc(s.label)}</span>
+          </li>
+        `
+        ).join("")
+      );
+      initCountUp();
+    }
+
+    // Why choose us cards
+    if (whyGrid && B.about?.whyChooseUs) {
+      const icons = {
+        "Wide Variety": "🍰",
+        "Custom & Eggless": "🎂",
+        "Same-Day Delivery": "🚚",
+        "Easy Payments": "💳"
+      };
+      html(
+        whyGrid,
+        B.about.whyChooseUs.map(
+          (w) => `
+          <div class="why-card reveal">
+            <span class="why-icon">${icons[w.title] || "⭐"}</span>
+            <div class="why-card-content">
+              <h4>${esc(w.title)}</h4>
+              <p>${esc(w.text)}</p>
+            </div>
+          </div>
+        `
+        ).join("")
+      );
+    }
+
+    // Facilities chips
+    if (facilityList && B.facilities) {
+      const facilityIcons = {
+        "Free Wi-Fi": "📶",
+        "Free parking": "🅿️",
+        "Google Pay / NFC": "📱",
+        "Credit and debit cards accepted": "💳"
+      };
       html(
         facilityList,
-        B.facilities.map((f) => `<li>${esc(f)}</li>`).join("")
+        B.facilities.map((f) => {
+          const key = Object.keys(facilityIcons).find((k) => f.includes(k.split(" ")[0]));
+          const icon = key ? facilityIcons[key] : "⭐";
+          return `<li>${icon} ${esc(f)}</li>`;
+        }).join("")
       );
+    }
+
+    // Owner note quote card
+    if (quoteText && B.about?.ownerNote?.text)
+      text(quoteText, B.about.ownerNote.text);
+    if (quoteSig && B.about?.ownerNote?.signature)
+      text(quoteSig, B.about.ownerNote.signature);
+  }
+
+  // Count-up animation for stats when scrolled into view
+  function initCountUp() {
+    if (!("IntersectionObserver" in window)) {
+      $$(".stat-count").forEach((el) => {
+        el.textContent = el.getAttribute("data-target");
+      });
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = el.getAttribute("data-target");
+            // Extract numeric part
+            const num = target.replace(/\D/g, "");
+            let current = 0;
+            const step = Math.ceil(num / 40);
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= num) {
+                current = num;
+                clearInterval(timer);
+              }
+              el.textContent = current + target.replace(/[\d+]/g, "");
+            }, 25);
+            io.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.3, rootMargin: "0px 0px -80px 0px" }
+    );
+    $$(".stat-count").forEach((el) => io.observe(el));
   }
 
   /* ---------- 4. Menu tabs ---------- */
@@ -146,8 +248,19 @@
               .map(
                 (it) => `
               <article class="menu-item reveal">
-                <span class="item-name">${esc(it.name)}</span>
-                ${it.price ? `<span class="item-price">${esc(it.price)}</span>` : ""}
+                <div class="menu-item-image">
+                  ${it.popular ? '<span class="popular-tag">Popular</span>' : ""}
+                  <!-- TODO: replace ${esc(it.image)} with a real photo -->
+                  ${it.image ? `<img class="menu-img" src="${esc(it.image)}" alt="${esc(it.name)}" width="400" height="400" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-photo');" />` : `<div class="menu-emoji">🍰</div>`}
+                </div>
+                <div class="menu-item-content">
+                  <h4 class="menu-item-name">${esc(it.name)}</h4>
+                  <p class="menu-item-desc">${esc(it.desc || "")}</p>
+                  <div class="menu-item-footer">
+                    <span class="menu-item-price">${esc(it.price || "Price on request")}</span>
+                    <button class="menu-item-btn" data-item="${esc(it.name)}" data-price="${esc(it.price || "")}">Add to Order</button>
+                  </div>
+                </div>
               </article>
             `
               )
@@ -174,6 +287,17 @@
         $$(".tab-panel").forEach((p) => {
           p.classList.toggle("active", p.id === target);
         });
+      });
+    });
+
+    // Add to Order buttons — prefill cake order form via WhatsApp
+    $$(".menu-item-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const itemName = btn.getAttribute("data-item");
+        const itemPrice = btn.getAttribute("data-price");
+        const waNumber = D.orderForm?.whatsappNumber || B.phoneWhatsApp;
+        const message = `*Order Request — GB Galaxy Bakery*%0A%0A*Item:* ${itemName}%0A*Price:* ${itemPrice || "Price on request"}%0A%0APlease confirm availability and deliver to Kaithal. Thank you!`;
+        location.href = `https://wa.me/${waNumber}?text=${message}`;
       });
     });
   }
@@ -436,6 +560,13 @@
       nav.classList.toggle("open");
     });
 
+    // Highlight current page link
+    const current = location.pathname.split("/").pop() || "index.html";
+    $$(".nav-link").forEach((link) => {
+      const href = (link.getAttribute("href") || "").split("/").pop();
+      if (href === current) link.classList.add("active");
+    });
+
     // Close mobile nav when a link is clicked
     $$(".nav-link").forEach((link) => {
       link.addEventListener("click", () => {
@@ -479,21 +610,63 @@
   function init() {
     setPageMeta();
     injectJsonLd();
-    renderHero();
-    renderStats();
-    renderAbout();
-    renderMenu();
-    renderServices();
-    renderOccasions();
-    renderOrderForm();
-    renderGallery();
-    renderReviews();
-    renderFaq();
-    renderContact();
-    renderFooter();
     initHeader();
     initReveal();
     initWaLinks();
+
+    // Detect current page and render only relevant sections
+    const path = window.location.pathname;
+    const page = path.split("/").pop() || "index.html";
+
+    // Home page
+    if (page === "index.html" || page === "") {
+      renderHero();
+      renderStats();
+    }
+
+    // About page
+    if (page === "about.html") {
+      renderAbout();
+    }
+
+    // Menu page
+    if (page === "menu.html") {
+      renderMenu();
+    }
+
+    // Services page
+    if (page === "services.html") {
+      renderServices();
+      renderOccasions();
+    }
+
+    // Order page
+    if (page === "order.html") {
+      renderOrderForm();
+    }
+
+    // Gallery page
+    if (page === "gallery.html") {
+      renderGallery();
+    }
+
+    // Reviews page
+    if (page === "reviews.html") {
+      renderReviews();
+    }
+
+    // FAQ page
+    if (page === "faq.html") {
+      renderFaq();
+    }
+
+    // Contact page
+    if (page === "contact.html") {
+      renderContact();
+    }
+
+    // Footer on all pages
+    renderFooter();
   }
 
   if (document.readyState === "loading") {

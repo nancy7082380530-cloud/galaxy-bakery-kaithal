@@ -103,9 +103,30 @@ window.GB_DATA = {
 
   about: {
     title: "Our Story",
-    intro:
-      "GB Galaxy Bakery, also known as Galaxy Bakery Kaithal, has been a neighbourhood favourite on Park Road, Kaithal since 2004. Founded by Mr. Nitin Guglani, we are a complete house of bakery products — from birthday and wedding cakes to pastries, pizza, chocolates and gift baskets.",
+    label: "ABOUT US",
+    story: [
+      "GB Galaxy Bakery was established in 2004 in Kaithal, Haryana, by Mr. Nitin Guglani. What started as a small neighbourhood bakery has grown into a trusted name for fresh, handmade baked goods across the city.",
+      "We are a complete house of bakery products — birthday and wedding cakes, pastries, pizza, snacks, and gift hampers — all made with quality ingredients and care. Every product is baked fresh daily in our shop on Park Road.",
+      "Our tagline says it all: We Bake With Love Just For You. Whether it's a celebration or an everyday treat, we pour the same love into every cake, pastry, and pizza we make."
+      // TODO: replace these paragraphs with the owner's own words
+    ],
     mission: "We Bake With Love Just For You.",
+    stats: [
+      { label: "Years of Trust", value: "20+" },
+      { label: "Google Reviews", value: "1,000+" },
+      { label: "Days Open", value: "7" },
+      { label: "Star Rating", value: "4+" }
+    ],
+    whyChooseUs: [
+      { title: "Wide Variety", text: "Cakes, pastries, pizza, snacks and gift hampers — something for every occasion." },
+      { title: "Custom & Eggless", text: "Designer cakes for birthdays, weddings and more, with eggless options available in all sizes." },
+      { title: "Same-Day Delivery", text: "Fresh delivery across Kaithal so your celebrations never wait." },
+      { title: "Easy Payments", text: "We accept Google Pay / NFC, credit and debit cards." }
+    ],
+    ownerNote: {
+      text: "TODO: add owner's message here",
+      signature: "Mr. Nitin Guglani, Owner"
+    },
     details: [
       "Established in 2004 by Mr. Nitin Guglani in Kaithal, Haryana.",
       "Located opposite Rotary Club Library on Park Road (State Highway 11), RK Puram / Pehowa Chowk.",
@@ -122,14 +143,14 @@ window.GB_DATA = {
       description:
         "Birthday, anniversary, wedding, baby shower, photo, designer and eggless cakes from 1 pound to 900g+.",
       items: [
-        { name: "Birthday Cakes", price: "₹280–600+" },
-        { name: "Anniversary Cakes", price: "₹350–700+" },
-        { name: "Wedding Cakes", price: "₹600–2,000+" },
-        { name: "Baby Shower Cakes", price: "₹300–700+" },
-        { name: "Photo Cakes", price: "₹400–800+" },
-        { name: "Designer Cakes", price: "₹500–1,500+" },
-        { name: "Eggless Cakes", price: "₹280–600+" },
-        { name: "1 lb to 900g+ sizes", price: "By weight" }
+        { name: "Birthday Cake", price: "₹280–600+", image: "/images/1st-Birthday-Cakes.webp", desc: "Custom theme cakes for every birthday celebration", popular: true },
+        { name: "Anniversary Cake", price: "₹350–700+", image: "/images/menu-cake2.jpg", desc: "Romantic cakes for your special anniversary" },
+        { name: "Wedding Cake", price: "₹600–2,000+", image: "/images/menu-cake3.jpg", desc: "Multi-tier designer wedding cakes", popular: true },
+        { name: "Baby Shower Cake", price: "₹300–700+", image: "/images/menu-cake4.jpg", desc: "Cute cakes to welcome the little one" },
+        { name: "Photo Cake", price: "₹400–800+", image: "/images/menu-cake5.jpg", desc: "Your favorite photo printed on edible sheet" },
+        { name: "Designer Cake", price: "₹500–1,500+", image: "/images/menu-cake6.jpg", desc: "Fondant and buttercream designer creations" },
+        { name: "Eggless Cake", price: "₹280–600+", image: "/images/menu-cake7.jpg", desc: "100% eggless, equally delicious", popular: true },
+        { name: "1 lb to 900g+ sizes", price: "By weight", image: "/images/menu-cake8.jpg", desc: "Choose your perfect size" }
       ],
       note: "Prices start from ₹280 for 1 pound (TODO: confirm current rates with owner)"
     },
@@ -138,13 +159,13 @@ window.GB_DATA = {
       title: "Popular Flavors",
       description: "Our best-loved cake and pastry flavours.",
       items: [
-        { name: "Truffle", price: "" },
-        { name: "Red Velvet", price: "" },
-        { name: "Black Forest", price: "" },
-        { name: "White Forest", price: "" },
-        { name: "Butterscotch", price: "" },
-        { name: "Fruit Cake", price: "" },
-        { name: "Walnut Dry Cake", price: "" }
+        { name: "Truffle", price: "", image: "", desc: "Rich chocolate truffle delight" },
+        { name: "Red Velvet", price: "", image: "", desc: "Classic red velvet with cream cheese frosting", popular: true },
+        { name: "Black Forest", price: "", image: "", desc: "Chocolate layers with cherries and cream" },
+        { name: "White Forest", price: "", image: "", desc: "White chocolate with fresh fruits" },
+        { name: "Butterscotch", price: "", image: "", desc: "Caramel butterscotch swirl" },
+        { name: "Fruit Cake", price: "", image: "", desc: "Loaded with dry fruits and nuts" },
+        { name: "Walnut Dry Cake", price: "", image: "", desc: "Tea-time walnut loaf cake" }
       ]
     },
     {
@@ -152,12 +173,12 @@ window.GB_DATA = {
       title: "Pastries & Desserts",
       description: "Fresh-baked pastries and sweet treats.",
       items: [
-        { name: "Choco Lava Pastry", price: "₹50" },
-        { name: "Red Velvet Pastry", price: "₹50" },
-        { name: "Chocolate Brownie", price: "₹35" },
-        { name: "Muffins", price: "₹20" },
-        { name: "Tarts", price: "By piece" },
-        { name: "Cinnamon Rolls", price: "By piece" }
+        { name: "Choco Lava Pastry", price: "₹50", image: "/images/pastry.jpg", desc: "Warm chocolate lava that melts in mouth", popular: true },
+        { name: "Red Velvet Pastry", price: "₹50", image: "", desc: "Velvety red pastry with cream cheese" },
+        { name: "Chocolate Brownie", price: "₹35", image: "", desc: "Fudgy chocolate brownie square" },
+        { name: "Muffins", price: "₹20", image: "", desc: "Soft and fluffy morning muffins" },
+        { name: "Tarts", price: "By piece", image: "", desc: "Fruit tarts with custard filling" },
+        { name: "Cinnamon Rolls", price: "By piece", image: "", desc: "Warm cinnamon sugar swirls" }
       ]
     },
     {
@@ -165,13 +186,13 @@ window.GB_DATA = {
       title: "Snacks & Fast Food",
       description: "Quick bites and pizzas for any time.",
       items: [
-        { name: "Makhani Paneer Pizza", price: "₹100" },
-        { name: "Farm House Pizza", price: "By size" },
-        { name: "Italian Pizza", price: "₹110" },
-        { name: "Veg Hot Dog", price: "₹35" },
-        { name: "Sweet Corn Patty", price: "₹35" },
-        { name: "Masala Onion Patty", price: "₹35" },
-        { name: "Burgers", price: "By type" }
+        { name: "Makhani Paneer Pizza", price: "₹100", image: "/images/pizza.jpg", desc: "Paneer tikka in rich makhani gravy", popular: true },
+        { name: "Farm House Pizza", price: "By size", image: "/images/pizza.jpg", desc: "Loaded with fresh farm vegetables" },
+        { name: "Italian Pizza", price: "₹110", image: "/images/pizza.jpg", desc: "Classic Italian margherita style" },
+        { name: "Veg Hot Dog", price: "₹35", image: "", desc: "Grilled veg hot dog with sauces" },
+        { name: "Sweet Corn Patty", price: "₹35", image: "", desc: "Crispy sweet corn cutlet" },
+        { name: "Masala Onion Patty", price: "₹35", image: "", desc: "Spiced onion patty, golden fried" },
+        { name: "Burgers", price: "By type", image: "", desc: "Veg burgers with special sauces" }
       ]
     },
     {
@@ -179,10 +200,10 @@ window.GB_DATA = {
       title: "Gifting",
       description: "Festive hampers, baskets, chocolates and cookies.",
       items: [
-        { name: "Festive Dry Fruit Hampers", price: "By pack" },
-        { name: "Gift Baskets", price: "By pack" },
-        { name: "Chocolates", price: "By piece" },
-        { name: "Cookies", price: "By piece" }
+        { name: "Festive Dry Fruit Hampers", price: "By pack", image: "", desc: "Premium dry fruit gift boxes", popular: true },
+        { name: "Gift Baskets", price: "By pack", image: "", desc: "Curated bakery gift baskets" },
+        { name: "Chocolates", price: "By piece", image: "", desc: "Handmade assorted chocolates" },
+        { name: "Cookies", price: "By piece", image: "", desc: "Freshly baked butter cookies" }
       ]
     }
   ],
@@ -238,14 +259,14 @@ window.GB_DATA = {
 
   // Gallery placeholder images — TODO: replace with real bakery photos
   gallery: [
-    { id: "g1", title: "Birthday Cake", alt: "Birthday cake at GB Galaxy Bakery Kaithal" },
-    { id: "g2", title: "Wedding Cake", alt: "Wedding cake at GB Galaxy Bakery Kaithal" },
-    { id: "g3", title: "Red Velvet Pastry", alt: "Red Velvet pastry" },
-    { id: "g4", title: "Choco Lava", alt: "Choco Lava pastry" },
-    { id: "g5", title: "Makhani Paneer Pizza", alt: "Makhani Paneer pizza" },
-    { id: "g6", title: "Gift Hamper", alt: "Festive dry fruit hamper" },
-    { id: "g7", title: "Designer Cake", alt: "Designer cake" },
-    { id: "g8", title: "Eggless Cake", alt: "Eggless cake" }
+    { id: "g1", title: "Birthday Cake", alt: "Birthday cake at GB Galaxy Bakery Kaithal", image: "/images/1st-Birthday-Cakes.webp" },
+    { id: "g2", title: "Wedding Cake", alt: "Wedding cake at GB Galaxy Bakery Kaithal", image: "/images/menu-cake3.jpg" },
+    { id: "g3", title: "Red Velvet Pastry", alt: "Red Velvet pastry", image: "/images/Mango-Triangle-pastry.jpg" },
+    { id: "g4", title: "Choco Lava", alt: "Choco Lava pastry", image: "/images/pastry.jpg" },
+    { id: "g5", title: "Makhani Paneer Pizza", alt: "Makhani Paneer pizza", image: "/images/pizza.jpg" },
+    { id: "g6", title: "Cake Photo", alt: "Cake at GB Galaxy Bakery", image: "/images/imag-3.jpg" },
+    { id: "g7", title: "Bakery Photo", alt: "Bakery photo", image: "/images/image-2.avif" },
+    { id: "g8", title: "Eggless Cake", alt: "Eggless cake", image: "/images/menu-cake7.jpg" }
   ],
 
   reviews: [
