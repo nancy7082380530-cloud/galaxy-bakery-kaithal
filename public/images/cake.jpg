@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+  <rect fill="#fff8ef" width="700" height="700"/>
+  <circle cx="350" cy="320" r="210" fill="#e8dcc7"/>
+  <circle cx="350" cy="320" r="130" fill="#c9a227" opacity="0.15"/>
+  <text x="350" y="480" font-family="Poppins,sans-serif" font-size="26" fill="#5d2e1c" text-anchor="middle" dy="0.35em">Cake</text>
+  <text x="350" y="520" font-family="Poppins,sans-serif" font-size="16" fill="#b39a7b" text-anchor="middle" dy="0.35em">Placeholder — replace with real cake photo (TODO)</text>
+</svg>
