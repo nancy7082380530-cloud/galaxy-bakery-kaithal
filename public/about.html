@@ -42,8 +42,6 @@
           <li><a class="nav-link" href="about.html">About</a></li>
           <li><a class="nav-link" href="menu.html">Menu</a></li>
           <li><a class="nav-link" href="services.html">Services</a></li>
-          <li><a class="nav-link" href="order.html">Order Cake</a></li>
-          <li><a class="nav-link" href="gallery.html">Gallery</a></li>
           <li><a class="nav-link nav-link-contact" href="info.html">Contact</a></li>
         </ul>
       </nav>
@@ -112,9 +110,25 @@
             <p class="owner-signature" id="owner-signature"></p>
           </div>
         </div>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 class="section-title" id="gallery-title"><span class="section-title-kicker">Gallery</span>Our Work</h2>
+        <div class="gallery-grid" id="gallery-grid"></div>
       </div>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image gallery">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close gallery"><span class="visually-hidden">Close</span>×</button>
+        <div class="lightbox-content">
+          <img class="lightbox-img" id="lightbox-img" src="" alt="" loading="lazy" />
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+      </div>
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     </section>
   </main>
+
 
   <footer class="site-footer">
     <div class="container footer-inner">
