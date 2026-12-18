@@ -144,13 +144,13 @@ window.GB_DATA = {
         "Birthday, anniversary, wedding, baby shower, photo, designer and eggless cakes from 1 pound to 900g+.",
       items: [
         { name: "Birthday Cake", price: "₹280–600+", image: "/images/1st-Birthday-Cakes.webp", desc: "Custom theme cakes for every birthday celebration", popular: true },
-        { name: "Anniversary Cake", price: "₹350–700+", image: "/images/menu-cake2.jpg", desc: "Romantic cakes for your special anniversary" },
-        { name: "Wedding Cake", price: "₹600–2,000+", image: "/images/menu-cake3.jpg", desc: "Multi-tier designer wedding cakes", popular: true },
-        { name: "Baby Shower Cake", price: "₹300–700+", image: "/images/menu-cake4.jpg", desc: "Cute cakes to welcome the little one" },
-        { name: "Photo Cake", price: "₹400–800+", image: "/images/menu-cake5.jpg", desc: "Your favorite photo printed on edible sheet" },
-        { name: "Designer Cake", price: "₹500–1,500+", image: "/images/menu-cake6.jpg", desc: "Fondant and buttercream designer creations" },
-        { name: "Eggless Cake", price: "₹280–600+", image: "/images/menu-cake7.jpg", desc: "100% eggless, equally delicious", popular: true },
-        { name: "1 lb to 900g+ sizes", price: "By weight", image: "/images/menu-cake8.jpg", desc: "Choose your perfect size" }
+        { name: "Anniversary Cake", price: "₹350–700+", image: "/images/menu-cake2.webp", desc: "Romantic cakes for your special anniversary" },
+        { name: "Wedding Cake", price: "₹600–2,000+", image: "/images/wedding-cake.webp", desc: "Multi-tier designer wedding cakes", popular: true },
+        { name: "Baby Shower Cake", price: "₹300–700+", image: "/images/cartoon-cake.webp", desc: "Cute cakes to welcome the little one" },
+        { name: "Photo Cake", price: "₹400–800+", image: "/images/photo-cake.webp", desc: "Your favorite photo printed on edible sheet" },
+        { name: "Designer Cake", price: "₹500–1,500+", image: "/images/designer-cake.webp", desc: "Fondant and buttercream designer creations" },
+        { name: "Eggless Cake", price: "₹280–600+", image: "/images/menu-cake7.webp", desc: "100% eggless, equally delicious", popular: true },
+        { name: "1 lb to 900g+ sizes", price: "By weight", image: "/images/1st-Birthday-Cakes.webp", desc: "Choose your perfect size" }
       ],
       note: "Prices start from ₹280 for 1 pound (TODO: confirm current rates with owner)"
     },
@@ -186,9 +186,9 @@ window.GB_DATA = {
       title: "Snacks & Fast Food",
       description: "Quick bites and pizzas for any time.",
       items: [
-        { name: "Makhani Paneer Pizza", price: "₹100", image: "/images/pizza.jpg", desc: "Paneer tikka in rich makhani gravy", popular: true },
-        { name: "Farm House Pizza", price: "By size", image: "/images/pizza.jpg", desc: "Loaded with fresh farm vegetables" },
-        { name: "Italian Pizza", price: "₹110", image: "/images/pizza.jpg", desc: "Classic Italian margherita style" },
+        { name: "Makhani Paneer Pizza", price: "₹100", image: "/images/pizza.webp", desc: "Paneer tikka in rich makhani gravy", popular: true },
+        { name: "Farm House Pizza", price: "By size", image: "/images/pizza.webp", desc: "Loaded with fresh farm vegetables" },
+        { name: "Italian Pizza", price: "₹110", image: "/images/pizza.webp", desc: "Classic Italian margherita style" },
         { name: "Veg Hot Dog", price: "₹35", image: "", desc: "Grilled veg hot dog with sauces" },
         { name: "Sweet Corn Patty", price: "₹35", image: "", desc: "Crispy sweet corn cutlet" },
         { name: "Masala Onion Patty", price: "₹35", image: "", desc: "Spiced onion patty, golden fried" },
@@ -260,13 +260,13 @@ window.GB_DATA = {
   // Gallery placeholder images — TODO: replace with real bakery photos
   gallery: [
     { id: "g1", title: "Birthday Cake", alt: "Birthday cake at GB Galaxy Bakery Kaithal", image: "/images/1st-Birthday-Cakes.webp" },
-    { id: "g2", title: "Wedding Cake", alt: "Wedding cake at GB Galaxy Bakery Kaithal", image: "/images/menu-cake3.jpg" },
-    { id: "g3", title: "Red Velvet Pastry", alt: "Red Velvet pastry", image: "/images/Mango-Triangle-pastry.jpg" },
+    { id: "g2", title: "Wedding Cake", alt: "Wedding cake at GB Galaxy Bakery Kaithal", image: "/images/wedding-cake.webp" },
+    { id: "g3", title: "Red Velvet Pastry", alt: "Red Velvet pastry", image: "/images/Mango-Triangle-pastry.webp" },
     { id: "g4", title: "Choco Lava", alt: "Choco Lava pastry", image: "/images/pastry.jpg" },
-    { id: "g5", title: "Makhani Paneer Pizza", alt: "Makhani Paneer pizza", image: "/images/pizza.jpg" },
-    { id: "g6", title: "Cake Photo", alt: "Cake at GB Galaxy Bakery", image: "/images/imag-3.jpg" },
-    { id: "g7", title: "Bakery Photo", alt: "Bakery photo", image: "/images/image-2.avif" },
-    { id: "g8", title: "Eggless Cake", alt: "Eggless cake", image: "/images/menu-cake7.jpg" }
+    { id: "g5", title: "Makhani Paneer Pizza", alt: "Makhani Paneer pizza", image: "/images/pizza.webp" },
+    { id: "g6", title: "Cake Photo", alt: "Cake at GB Galaxy Bakery", image: "/images/heart-shape-cake.webp" },
+    { id: "g7", title: "Bakery Photo", alt: "Bakery photo", image: "/images/chocolate-dipped-cake.webp" },
+    { id: "g8", title: "Eggless Cake", alt: "Eggless cake", image: "/images/menu-cake7.webp" }
   ],
 
   reviews: [
