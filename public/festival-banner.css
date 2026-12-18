@@ -1,0 +1,101 @@
+.festival-banner {
+  position: relative;
+  background: linear-gradient(90deg, #8c1d1d 0%, #b8860b 50%, #8c1d1d 100%);
+  color: #fff8e7;
+  text-align: center;
+  padding: 0.9rem 3rem;
+  border-bottom: 3px solid #e8c46a;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+.festival-banner[hidden] {
+  display: none;
+}
+
+.festival-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.festival-banner-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.festival-banner-copy {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.festival-banner-countdown {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.festival-banner-countdown strong {
+  color: #ffd97a;
+}
+
+.festival-banner-btn {
+  display: inline-block;
+  background: #ffd97a;
+  color: #5d2e1c;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.festival-banner-btn:hover {
+  background: #ffe9b0;
+}
+
+.festival-banner-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.7rem;
+  background: transparent;
+  border: 0;
+  color: #fff8e7;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 50%;
+}
+
+.festival-banner-close:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 640px) {
+  .festival-banner {
+    padding: 0.7rem 2.4rem 0.7rem 0.9rem;
+  }
+
+  .festival-banner-inner {
+    gap: 0.25rem 0.6rem;
+  }
+
+  .festival-banner-title {
+    font-size: 1rem;
+  }
+
+  .festival-banner-copy,
+  .festival-banner-countdown {
+    font-size: 0.85rem;
+  }
+}

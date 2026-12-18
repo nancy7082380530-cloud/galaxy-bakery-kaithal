@@ -144,11 +144,9 @@ window.GB_DATA = {
         "Birthday, anniversary, wedding, baby shower, photo, designer and eggless cakes from 1 pound to 900g+.",
       items: [
         { name: "Birthday Cake", price: "₹280–600+", image: "/images/1st-Birthday-Cakes.webp", desc: "Custom theme cakes for every birthday celebration", popular: true },
-        { name: "Anniversary Cake", price: "₹350–700+", image: "/images/menu-cake2.jpg", desc: "Romantic cakes for your special anniversary" },
         { name: "Wedding Cake", price: "₹600–2,000+", image: "/images/menu-cake3.jpg", desc: "Multi-tier designer wedding cakes", popular: true },
         { name: "Baby Shower Cake", price: "₹300–700+", image: "/images/menu-cake4.jpg", desc: "Cute cakes to welcome the little one" },
         { name: "Photo Cake", price: "₹400–800+", image: "/images/menu-cake5.jpg", desc: "Your favorite photo printed on edible sheet" },
-        { name: "Designer Cake", price: "₹500–1,500+", image: "/images/menu-cake6.jpg", desc: "Fondant and buttercream designer creations" },
         { name: "Eggless Cake", price: "₹280–600+", image: "/images/menu-cake7.jpg", desc: "100% eggless, equally delicious", popular: true },
         { name: "1 lb to 900g+ sizes", price: "By weight", image: "/images/menu-cake8.jpg", desc: "Choose your perfect size" }
       ],
