@@ -99,6 +99,7 @@
 
   /* ---------- 3. About ---------- */
   function renderAbout() {
+    const aboutData = D.about || B.about || {};
     const label = $(".about-label");
     const mission = $(".about-mission");
     const storyEl = $("#about-story");
@@ -108,25 +109,25 @@
     const quoteText = $("#owner-quote-text");
     const quoteSig = $("#owner-signature");
 
-    if (label && B.about?.label) text(label, B.about.label);
-    if (mission && B.about?.mission) text(mission, B.about.mission);
+    if (label && aboutData?.label) text(label, aboutData.label);
+    if (mission && aboutData?.mission) text(mission, aboutData.mission);
 
     // Story paragraphs
-    if (storyEl && B.about?.story) {
+    if (storyEl && aboutData?.story) {
       html(
         storyEl,
-        B.about.story.map((p) => `<p class="reveal">${esc(p)}</p>`).join("")
+        aboutData.story.map((p) => `<p class="reveal">${esc(p)}</p>`).join("")
       );
     }
 
     // Stats with count-up animation
-    if (statsList && B.about?.stats) {
+    if (statsList && aboutData?.stats) {
       html(
         statsList,
-        B.about.stats.map(
+        aboutData.stats.map(
           (s) => `
           <li class="reveal">
-            <span class="stat-count" data-target="${esc(s.value)}">0</span>
+            <span class="stat-count" data-target="${esc(s.value)}">${esc(s.value)}</span>
             <span class="stat-label">${esc(s.label)}</span>
           </li>
         `
@@ -136,7 +137,7 @@
     }
 
     // Why choose us cards
-    if (whyGrid && B.about?.whyChooseUs) {
+    if (whyGrid && aboutData?.whyChooseUs) {
       const icons = {
         "Wide Variety": "🍰",
         "Custom & Eggless": "🎂",
@@ -145,7 +146,7 @@
       };
       html(
         whyGrid,
-        B.about.whyChooseUs.map(
+        aboutData.whyChooseUs.map(
           (w) => `
           <div class="why-card reveal">
             <span class="why-icon">${icons[w.title] || "⭐"}</span>
@@ -178,16 +179,17 @@
     }
 
     // Owner note quote card
-    if (quoteText && B.about?.ownerNote?.text)
-      text(quoteText, B.about.ownerNote.text);
-    if (quoteSig && B.about?.ownerNote?.signature)
-      text(quoteSig, B.about.ownerNote.signature);
+    if (quoteText && aboutData?.ownerNote?.text)
+      text(quoteText, aboutData.ownerNote.text);
+    if (quoteSig && aboutData?.ownerNote?.signature)
+      text(quoteSig, aboutData.ownerNote.signature);
   }
 
   // Count-up animation for stats when scrolled into view
   function initCountUp() {
+    const counters = $$(".stat-count");
     if (!("IntersectionObserver" in window)) {
-      $$(".stat-count").forEach((el) => {
+      counters.forEach((el) => {
         el.textContent = el.getAttribute("data-target");
       });
       return;
@@ -195,28 +197,35 @@
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const target = el.getAttribute("data-target");
-            // Extract numeric part
-            const num = target.replace(/\D/g, "");
-            let current = 0;
-            const step = Math.ceil(num / 40);
-            const timer = setInterval(() => {
-              current += step;
-              if (current >= num) {
-                current = num;
-                clearInterval(timer);
-              }
-              el.textContent = current + target.replace(/[\d+]/g, "");
-            }, 25);
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = el.getAttribute("data-target") || "0";
+          const numeric = parseFloat(target);
+          if (!Number.isFinite(numeric)) {
+            el.textContent = target;
             io.unobserve(el);
+            return;
           }
+          const suffix = target.replace(/[\d.,]/g, "");
+          const decimals = (target.split(".")[1] || "").length;
+          const format = (n) => (decimals ? n.toFixed(decimals) : String(Math.round(n)));
+          let current = 0;
+          const step = numeric / 40;
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= numeric) {
+              current = numeric;
+              clearInterval(timer);
+              io.unobserve(el);
+            }
+            el.textContent = format(current) + suffix;
+          }, 25);
+          io.unobserve(el);
         });
       },
       { threshold: 0.3, rootMargin: "0px 0px -80px 0px" }
     );
-    $$(".stat-count").forEach((el) => io.observe(el));
+    counters.forEach((el) => io.observe(el));
   }
 
   /* ---------- 4. Menu tabs ---------- */

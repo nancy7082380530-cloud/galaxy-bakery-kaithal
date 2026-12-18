@@ -124,7 +124,87 @@
         <ul class="stats-list" id="stats-list"></ul>
       </div>
     </section>
+
+    <section class="contact-form-section" id="contact-form" aria-labelledby="contact-form-title">
+      <div class="container">
+        <h2 class="section-title contact-form-heading" id="contact-form-title"><span class="section-title-kicker">Contact</span>Send Us a Message</h2>
+        <div class="contact-layout">
+          <div class="contact-details-card">
+            <h3><span class="icon">📍</span> GB Galaxy Bakery</h3>
+            <ul class="contact-info-list">
+              <li><span class="icon">📞</span> <a href="tel:+919315657771">+91 93156 57771</a></li>
+              <li><span class="icon">📞</span> <a href="tel:+919034136008">+91 90341 36008</a></li>
+              <li><span class="icon">💬</span> <a href="https://wa.me/919315657771" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><span class="icon">✉️</span> <a href="mailto:guglani.nitin@gmail.com">guglani.nitin@gmail.com</a></li>
+              <li><span class="icon">🕒</span> <span id="contact-hours-card">About 9:00–9:30 AM to 10:00 PM</span> <span class="hours-note">(Open all 7 days)</span></li>
+            </ul>
+            <p class="contact-address-line">Opposite Rotary Club Library, Park Road (State Highway 11), RK Puram / Pehowa Chowk, Kaithal, Haryana 136027</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=GB+Galaxy+Bakery+Kaithal+Haryana+136027" target="_blank" rel="noopener" class="btn btn-outline contact-map-btn">View on Map</a>
+          </div>
+          <div class="contact-form-card">
+            <form class="contact-form" id="contact-form-form" novalidate>
+              <div class="contact-form-fields">
+                <div class="contact-form-field">
+                  <label for="contact-name">Naam <span class="req">*</span></label>
+                  <div class="field-with-icon">
+                    <span class="field-icon">👤</span>
+                    <input type="text" id="contact-name" name="name" placeholder="Aapka naam" required maxlength="60" />
+                  </div>
+                </div>
+                <div class="contact-form-field">
+                  <label for="contact-phone">Phone (10 ank) <span class="req">*</span></label>
+                  <div class="field-with-icon">
+                    <span class="field-icon">📱</span>
+                    <input type="tel" id="contact-phone" name="phone" placeholder="91xxxxxxxxxx" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" />
+                  </div>
+                </div>
+                <div class="contact-form-field contact-form-field-full">
+                  <label for="contact-message">Message <span class="req">*</span></label>
+                  <div class="field-with-icon">
+                    <span class="field-icon">✉️</span>
+                    <textarea id="contact-message" name="message" placeholder="Apna message yahan likhein..." required rows="5" maxlength="400"></textarea>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-contact-submit">Send on WhatsApp</button>
+            </form>
+            <p class="contact-form-confirm" id="contact-form-confirm" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form-form');
+      var confirm = document.getElementById('contact-form-confirm');
+      var waNumber = '919315657771';
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('contact-name').value.trim();
+        var phone = document.getElementById('contact-phone').value.trim();
+        var message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !phone || !message) {
+          confirm.textContent = 'Kripya saare field bharein.';
+          confirm.style.color = '#c9a227';
+          confirm.style.display = 'block';
+          return;
+        }
+
+        var text = 'Namaste GB Galaxy Bakery,\n*Naam:* ' + encodeURIComponent(name) + '\n*Phone:* ' + encodeURIComponent(phone) + '\n*Message:* ' + encodeURIComponent(message);
+        var url = 'https://wa.me/' + waNumber + '?text=' + text;
+        window.open(url, '_blank');
+
+        confirm.textContent = 'WhatsApp par message bheja ja raha hai...';
+        confirm.style.color = '#5d2e1c';
+        confirm.style.display = 'block';
+        form.reset();
+      });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -156,6 +236,5 @@
   <script src="data.js"></script>
   <script src="script.js"></script>
   <script src="festival-banner.js"></script>
-  <script src="banner.js"></script>
 </body>
 </html>

@@ -1084,6 +1084,19 @@ p {
   margin: 0;
 }
 
+.about-story-short {
+  margin: 0 0 1rem;
+  padding: 1rem 1.15rem;
+  background: #fff;
+  border: 1px solid #e8dcc7;
+  border-left: 4px solid #c9a227;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(93, 46, 28, 0.06);
+  font-size: 0.95rem;
+  color: #3e2723;
+  line-height: 1.7;
+}
+
 /* Mission quote */
 .about-mission {
   font-family: "Playfair Display", Georgia, serif;
@@ -1103,12 +1116,19 @@ p {
   justify-content: center;
 }
 .about-card {
+  --tilt: 0deg;
   position: relative;
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
   border: 8px solid #fff8ef;
   box-shadow: 0 16px 32px rgba(93, 46, 28, 0.15);
   background: #fff;
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-card:hover {
+  transform: rotate(var(--tilt)) translateY(-6px);
+  box-shadow: 0 22px 40px rgba(93, 46, 28, 0.22);
 }
 .about-img {
   width: 100%;
@@ -1117,28 +1137,28 @@ p {
   display: block;
 }
 .about-card-main {
+  --tilt: -2deg;
   width: 340px;
   aspect-ratio: 4 / 5;
-  transform: rotate(-2deg);
   z-index: 3;
 }
 .about-card-2 {
+  --tilt: 4deg;
   width: 200px;
   aspect-ratio: 4 / 5;
   position: absolute;
   bottom: 0;
   left: 0;
   z-index: 2;
-  transform: rotate(4deg);
 }
 .about-card-3 {
+  --tilt: -4deg;
   width: 200px;
   aspect-ratio: 4 / 5;
   position: absolute;
   top: 0;
   right: 0;
   z-index: 2;
-  transform: rotate(-4deg);
 }
 .about-badge-float {
   position: absolute;
@@ -1160,7 +1180,7 @@ p {
 /* Stats row */
 .about-stats {
   padding: 2.5rem 0;
-  background: #fbf6ec;
+  background: #f7e7c6;
 }
 .about-stats .container {
   max-width: 900px;
@@ -1176,10 +1196,9 @@ p {
   margin-bottom: 1.5rem;
 }
 .about-stats-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
-  justify-content: center;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1187,11 +1206,16 @@ p {
 .about-stats-list li {
   background: #fff;
   border: 1px solid #e8dcc7;
+  border-top: 4px solid #c9a227;
   border-radius: 16px;
-  padding: 1.25rem 1rem;
+  padding: 1.5rem 1rem;
   text-align: center;
-  min-width: 130px;
-  box-shadow: 0 8px 20px rgba(93, 46, 28, 0.06);
+  box-shadow: 0 10px 24px rgba(93, 46, 28, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.about-stats-list li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(93, 46, 28, 0.12);
 }
 .stat-count {
   display: block;
@@ -1214,6 +1238,7 @@ p {
 /* Why choose us */
 .about-why {
   padding: 3rem 0;
+  background: #fff8ef;
 }
 .why-heading {
   font-family: "Poppins", sans-serif;
@@ -1227,18 +1252,23 @@ p {
 }
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
 }
 .why-card {
   background: #fff;
   border: 1px solid #e8dcc7;
-  border-radius: 14px;
-  padding: 1.25rem 1rem;
+  border-radius: 16px;
+  padding: 1.4rem 1.1rem;
   display: flex;
   gap: 0.85rem;
   align-items: flex-start;
-  box-shadow: 0 8px 20px rgba(93, 46, 28, 0.06);
+  box-shadow: 0 10px 24px rgba(93, 46, 28, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(93, 46, 28, 0.12);
 }
 .why-icon {
   flex-shrink: 0;
@@ -1266,9 +1296,16 @@ p {
   line-height: 1.5;
 }
 
+@media (max-width: 899px) {
+  .about-stats-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Facilities chips */
 .about-facilities {
   padding: 2.5rem 0;
+  background: #f7e7c6;
 }
 .about-facilities h3 {
   font-family: "Poppins", sans-serif;
@@ -1298,6 +1335,7 @@ p {
 /* Owner note quote card */
 .about-owner {
   padding: 3rem 0;
+  background: #fff8ef;
 }
 .owner-card {
   max-width: 720px;
@@ -1378,6 +1416,9 @@ p {
     transform: none;
     position: static;
     margin: 0 auto;
+  }
+  .about-card:hover {
+    transform: translateY(-4px);
   }
   .about-card-2,
   .about-card-3,

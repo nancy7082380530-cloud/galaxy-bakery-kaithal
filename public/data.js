@@ -112,10 +112,10 @@ window.GB_DATA = {
     ],
     mission: "We Bake With Love Just For You.",
     stats: [
-      { label: "Years of Trust", value: "20+" },
-      { label: "Google Reviews", value: "1,000+" },
-      { label: "Days Open", value: "7" },
-      { label: "Star Rating", value: "4+" }
+      { label: "Since 2004", value: "2004" },
+      { label: "20+ Years", value: "20+" },
+      { label: "Google Rating", value: "4.1" },
+      { label: "Open 7 Days", value: "7" }
     ],
     whyChooseUs: [
       { title: "Wide Variety", text: "Cakes, pastries, pizza, snacks and gift hampers — something for every occasion." },
