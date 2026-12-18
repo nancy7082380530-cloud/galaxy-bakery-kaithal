@@ -418,8 +418,8 @@
       grid,
       D.gallery.map(
         (g) => `
-        <article class="gallery-item reveal" data-title="${esc(g.title)}" data-img="images/${g.id}.svg" data-alt="${esc(g.alt || g.title)}" role="button" tabindex="0" aria-label="${esc(g.alt || g.title)}">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23e8dcc7' width='400' height='300'/%3E%3Ctext x='50%' y='50%' font-family='Poppins' font-size='18' fill='%23b39a7b' text-anchor='middle' dy='.3em'%3E${esc(g.title)}%3C/text%3E%3C/svg%3E" alt="${esc(g.alt || g.title)}" width="400" height="300" loading="lazy" />
+        <article class="gallery-item reveal" data-title="${esc(g.title)}" data-img="${esc(g.image)}" data-alt="${esc(g.alt || g.title)}" role="button" tabindex="0" aria-label="${esc(g.alt || g.title)}">
+          <img src="${esc(g.image)}" alt="${esc(g.alt || g.title)}" width="400" height="300" loading="lazy" />
         </article>
       `
       ).join("")
@@ -441,7 +441,7 @@
       const imgSrc = item.dataset.img;
       const alt = item.dataset.alt;
       const title = item.dataset.title;
-      lightboxImg.src = imgSrc; // TODO: replace SVG placeholders with real images
+      lightboxImg.src = imgSrc;
       lightboxImg.alt = alt;
       lightboxCaption.textContent = title;
       lightbox.classList.add("open");
@@ -645,8 +645,7 @@
       renderOrderForm();
     }
 
-    // Gallery page
-    if (page === "gallery.html") {
+    if (page === "gallery.html" || page === "about.html") {
       renderGallery();
     }
 

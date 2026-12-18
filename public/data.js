@@ -124,7 +124,7 @@ window.GB_DATA = {
       { title: "Easy Payments", text: "We accept Google Pay / NFC, credit and debit cards." }
     ],
     ownerNote: {
-      text: "TODO: add owner's message here",
+      text: "[YAHAN APNA TEXT LIKHO]",
       signature: "Mr. Nitin Guglani, Owner"
     },
     details: [
@@ -255,16 +255,13 @@ window.GB_DATA = {
     confirmMessage: "Thank you for ordering from GB Galaxy Bakery! We will confirm your cake order shortly on WhatsApp."
   },
 
-  // Gallery placeholder images — TODO: replace with real bakery photos
   gallery: [
     { id: "g1", title: "Birthday Cake", alt: "Birthday cake at GB Galaxy Bakery Kaithal", image: "/images/1st-Birthday-Cakes.webp" },
-    { id: "g2", title: "Wedding Cake", alt: "Wedding cake at GB Galaxy Bakery Kaithal", image: "/images/menu-cake3.jpg" },
-    { id: "g3", title: "Red Velvet Pastry", alt: "Red Velvet pastry", image: "/images/Mango-Triangle-pastry.jpg" },
-    { id: "g4", title: "Choco Lava", alt: "Choco Lava pastry", image: "/images/pastry.jpg" },
-    { id: "g5", title: "Makhani Paneer Pizza", alt: "Makhani Paneer pizza", image: "/images/pizza.jpg" },
-    { id: "g6", title: "Cake Photo", alt: "Cake at GB Galaxy Bakery", image: "/images/imag-3.jpg" },
-    { id: "g7", title: "Bakery Photo", alt: "Bakery photo", image: "/images/image-2.avif" },
-    { id: "g8", title: "Eggless Cake", alt: "Eggless cake", image: "/images/menu-cake7.jpg" }
+    { id: "g2", title: "Wedding Cake", alt: "Wedding cake at GB Galaxy Bakery Kaithal", image: "/images/wedding-cake.webp" },
+    { id: "g3", title: "Red Velvet Pastry", alt: "Red Velvet pastry", image: "/images/red-velvet.webp" },
+    { id: "g4", title: "Choco Lava", alt: "Choco Lava pastry", image: "/images/choclate-ruffale-cake.webp" },
+    { id: "g5", title: "Cake Photo", alt: "Cake at GB Galaxy Bakery", image: "/images/photo-cake.webp" },
+    { id: "g6", title: "Eggless Cake", alt: "Eggless cake", image: "/images/menu-cake7.webp" }
   ],
 
   reviews: [
