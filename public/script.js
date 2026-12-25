@@ -346,6 +346,24 @@
     );
   }
 
+  /* ---------- 7. Categories ---------- */
+  function renderCategories() {
+    const grid = $("#category-grid");
+    if (!grid || !D.categories) return;
+    html(
+      grid,
+      D.categories.map(
+        (c) => `
+        <article class="category-card reveal">
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.text)}</p>
+          <a href="menu.html" class="btn btn-outline">View ${esc(c.title)}</a>
+        </article>
+      `
+      ).join("")
+    );
+  }
+
   /* ---------- 7. Order form ---------- */
   function renderOrderForm() {
     const grid = $("#form-grid");
@@ -647,6 +665,7 @@
     if (page === "services.html") {
       renderServices();
       renderOccasions();
+      renderCategories();
     }
 
     // Order page

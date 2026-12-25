@@ -9,8 +9,8 @@ window.GB_DATA = {
   business: {
     name: "GB Galaxy Bakery",
     alsoKnownAs: "Galaxy Bakery Kaithal",
-    taglinePrimary: "A Complete House of Bakery Products",
-    taglineSecondary: "We Bake With Love Just For You",
+    taglinePrimary: "GB Galaxy Bakery, Kaithal",
+    taglineSecondary: "Fresh cakes, delicious pastries and bakery products made with love for every special moment.",
     established: 2004,
     owner: "Mr. Nitin Guglani",
     type: [
@@ -230,6 +230,19 @@ window.GB_DATA = {
     { title: "Anniversary", tab: "cakes", message: "Order an anniversary cake" },
     { title: "Wedding", tab: "cakes", message: "Order a wedding cake" },
     { title: "Baby Shower", tab: "cakes", message: "Order a baby shower cake" }
+  ],
+
+  categories: [
+    { title: "Namkeen", text: "Savory namkeen and snacks for tea time." },
+    { title: "Snacks", text: "Quick bites and fast food for any time." },
+    { title: "Biscuit", text: "Freshly baked butter cookies and biscuits." },
+    { title: "Cookies", text: "Handmade assorted cookies in various flavours." },
+    { title: "Eggless Cake", text: "100% eggless cakes in all sizes and flavours." },
+    { title: "Egg Cake", text: "Classic egg-based cakes with rich flavour." },
+    { title: "Birthday Cake", text: "Custom theme cakes for birthday celebrations." },
+    { title: "Anniversary Cake", text: "Elegant cakes for wedding anniversaries." },
+    { title: "Cake Customisation", text: "Fully custom designer cakes as per your choice." },
+    { title: "Custom Chocolate", text: "Handmade custom chocolates and truffles." }
   ],
 
   // Cake order form — submit opens WhatsApp with a pre-filled message
