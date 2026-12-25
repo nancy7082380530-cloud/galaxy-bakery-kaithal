@@ -633,6 +633,54 @@
     });
   }
 
+  /* ---------- Menu category filter ---------- */
+  function initMenuCategories() {
+    const tabs = $$(".cat-tab");
+    const cards = $$(".menu-cat-card");
+    if (!tabs.length || !cards.length) return;
+
+    function slugToCat(hash) {
+      return hash.replace(/^#/, "");
+    }
+
+    function showCategory(cat) {
+      let visible = 0;
+      cards.forEach((c) => {
+        const match = cat === "all" || c.dataset.category === cat;
+        c.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      // placeholder for empty categories
+      const grid = $("#menu-cards-grid");
+      const existingPlaceholder = grid.querySelector(".menu-cat-placeholder");
+      if (existingPlaceholder) existingPlaceholder.remove();
+      if (visible === 0) {
+        const ph = document.createElement("div");
+        ph.className = "menu-cat-card menu-cat-placeholder";
+        ph.innerHTML = '<div style="padding:2rem;text-align:center;color:#6b523f;">Is category ki details ke liye WhatsApp par poochein<br><br><a href="https://wa.me/919315657771" target="_blank" rel="noopener" style="background:#5d2e1c;color:#fff;border:none;border-radius:10px;padding:0.6rem 1.2rem;text-decoration:none;display:inline-block;">WhatsApp</a></div>';
+        grid.appendChild(ph);
+      }
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener("click", () => {
+        tabs.forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        showCategory(t.dataset.cat);
+        history.replaceState(null, "", "#" + t.dataset.cat);
+      });
+    });
+
+    // initial from hash or All
+    let initial = "all";
+    const hash = slugToCat(location.hash);
+    if (hash && tabs.some((t) => t.dataset.cat === hash)) initial = hash;
+    const initialTab = tabs.find((t) => t.dataset.cat === initial) || tabs[0];
+    tabs.forEach((x) => x.classList.remove("active"));
+    initialTab.classList.add("active");
+    showCategory(initial);
+  }
+
   /* ---------- Init ---------- */
   function init() {
     setPageMeta();
@@ -659,6 +707,7 @@
     // Menu page
     if (page === "menu.html") {
       renderMenu();
+      initMenuCategories();
     }
 
     // Services page

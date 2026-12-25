@@ -181,6 +181,67 @@ p {
   margin-top: 0.5rem;
 }
 
+/* ---------- Menu category tabs ---------- */
+.menu-category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+  scrollbar-width: none;
+}
+.menu-category-tabs::-webkit-scrollbar { display: none; }
+.cat-tab {
+  flex-shrink: 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #6b523f;
+  background: #fff;
+  border: 1px solid #e8dcc7;
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.cat-tab:hover { background: #f1e3cd; color: #5d2e1c; }
+.cat-tab.active {
+  background: #5d2e1c;
+  color: #fff;
+  border-color: #5d2e1c;
+}
+.menu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (max-width: 992px) { .menu-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .menu-cards-grid { grid-template-columns: 1fr; } }
+
+.menu-cat-card {
+  background: #fff;
+  border: 1px solid #e8dcc7;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(93,46,28,0.06);
+}
+.menu-cat-card .no-photo {
+  height: 180px;
+  background: #fff8ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b39a7b;
+  font-family: Poppins, sans-serif;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #e8dcc7;
+}
+
 /* ---------- Contact Form ---------- */
 .contact-form-section {
   margin-top: 3rem;
